@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Kanavoogle – My Awards</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --bg-dark: #071a3a;
+            --bg-dark-alt: #0e2550;
+            --accent: #00c3a5;
+            --accent-soft: rgba(0, 195, 165, 0.18);
+            --accent-green: #138a37;
+            --accent-green-soft: rgba(19, 138, 55, 0.16);
+            --text-light: #f9f9fb;
+            --text-muted: #9fb3ff;
+            --card-bg: #ffffff;
+            --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.18);
+            --radius-lg: 18px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-dark); /* keep whole page dark */
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top header – matches leaderboard hero */
+        .hero {
+            background: linear-gradient(180deg, #071a3a 0%, #0e2d5f 70%, #0c325f 100%);
+            padding: 16px 18px 22px;
+            border-bottom-left-radius: var(--radius-lg);
+            border-bottom-right-radius: var(--radius-lg);
+            color: var(--text-light);
+            position: relative;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            border-radius: 999px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .hero-title {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+            .hero-title h1 {
+                font-size: 18px;
+                letter-spacing: 1px;
+            }
+
+            .hero-title span {
+                font-size: 11px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                letter-spacing: 1.5px;
+            }
+
+        .hero-banner {
+            margin-top: 8px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #177a35, #20a04f);
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+            .hero-banner span {
+                font-size: 15px;
+            }
+
+        /* Awards section */
+        .awards-wrapper {
+            padding: 14px 14px 20px;
+            background: radial-gradient(circle at 0 0, #2f3740 0, #1f242b 50%, #1b2027 100%);
+            flex: 1; /* fill the remaining space */
+            overflow-y: auto; /* internal scroll */
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .award-card {
+            position: relative;
+            border-radius: 16px;
+            padding: 10px 10px 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+            .award-card.completed {
+            }
+
+            .award-card.revoked {
+                opacity: 0.8;
+                border-style: dashed;
+            }
+
+        .award-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #111827;
+        }
+
+        .award-status {
+            font-size: 12px;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+
+            .award-status span {
+                font-weight: 600;
+            }
+
+        .award-icon {
+            font-size: 30px;
+            margin: 4px 0 10px;
+        }
+
+        .share-btn {
+            margin-top: auto;
+            align-self: stretch;
+            border-radius: var(--radius-pill);
+            border: none;
+            background: var(--accent-green);
+            color: #f9f9fb;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 0;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        }
+
+            .share-btn:active {
+                transform: translateY(1px);
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+            }
+
+        .badge-python {
+            background: #fff6cc;
+        }
+
+        .badge-design {
+            background: #dedcff;
+        }
+
+        .badge-maths {
+            background: #e0fff8;
+        }
+
+        .badge-web {
+            background: #ffe6c8;
+        }
+
+        .badge-db {
+            background: #d9f2ff;
+        }
+
+        .badge-animation {
+            background: #f9d9ff;
+        }
+
+        .details {
+            margin-top: 8px;
+            padding: 6px 8px;
+            border-radius: 10px;
+            background: var(--accent-green-soft);
+            font-size: 11px;
+            color: #064e3b;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease, opacity 0.25s ease;
+        }
+
+        .award-card.expanded .details {
+            max-height: 140px;
+            opacity: 1;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        @media (max-width: 380px) {
+            .awards-wrapper {
+                padding: 12px 10px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="hero-top">
+                <button class="back-btn" type="button">&#8592;</button>
+                <div class="hero-title">
+                    <h1>MY AWARDS</h1>
+                    <span>Verified digital skills</span>
+                </div>
+            </div>
+
+            <div class="hero-banner">
+                <span>🏆</span>
+                <div>Tap an award to view details of the VC you earned.</div>
+            </div>
+        </section>
+
+        <section class="awards-wrapper">
+            <div class="awards-grid">
+                <!-- Python 101 -->
+                <div class="award-card completed badge-python" data-award-id="python101">
+                    <div>
+                        <div class="award-title">Python 101</div>
+                        <div class="award-status">
+                            Badge status: <span>Completed ✅</span>
+                        </div>
+                        <div class="award-icon">🐍</div>
+                    </div>
+
+                    <button class="share-btn" type="button">Share</button>
+
+                    <div class="details">
+                        <strong>Python 101 – VC issued</strong><br />
+                        You completed the beginner Python module and demonstrated
+                        core skills in variables, loops, and problem solving.
+                        <br /><br />
+                        <em>Issuer:</em> Kanavoogle Digital Skills School<br />
+                        <em>Credential type:</em> Verifiable Credential (VC)
+                    </div>
+                </div>
+
+                <!-- Graphic Design -->
+                <div class="award-card completed badge-design" data-award-id="graphicDesign">
+                    <div>
+                        <div class="award-title">Graphic Design</div>
+                        <div class="award-status">
+                            Badge status: <span>Completed ✅</span>
+                        </div>
+                        <div class="award-icon">🎨</div>
+                    </div>
+
+                    <button class="share-btn" type="button">Share</button>
+
+                    <div class="details">
+                        <strong>Graphic Design – VC issued</strong><br />
+                        You finished the digital design module, covering layout,
+                        colour, typography and accessibility principles.
+                        <br /><br />
+                        <em>Issuer:</em> Kanavoogle Digital Skills School<br />
+                        <em>Credential type:</em> Verifiable Credential (VC)
+                    </div>
+                </div>
+
+                <!-- Advanced Maths (revoked) -->
+                <div class="award-card revoked badge-maths" data-award-id="advancedMaths">
+                    <div>
+                        <div class="award-title">Advanced Maths</div>
+                        <div class="award-status">
+                            Badge status: <span>Revoked ❌</span>
+                        </div>
+                        <div class="award-icon">∑π</div>
+                    </div>
+
+                    <button class="share-btn" type="button" disabled>
+                        Share
+                    </button>
+
+                    <div class="details">
+                        <strong>Advanced Maths – VC revoked</strong><br />
+                        This credential was revoked by the issuer.
+                        Talk to your teacher for next steps or re-enrolment options.
+                        <br /><br />
+                        <em>Issuer:</em> Kanavoogle Digital Skills School<br />
+                        <em>Reason:</em> Credential no longer valid
+                    </div>
+                </div>
+
+                <!-- Web Development -->
+                <div class="award-card completed badge-web" data-award-id="webDev">
+                    <div>
+                        <div class="award-title">Web Development</div>
+                        <div class="award-status">
+                            Badge status: <span>Completed ✅</span>
+                        </div>
+                        <div class="award-icon">🌐</div>
+                    </div>
+
+                    <button class="share-btn" type="button">Share</button>
+
+                    <div class="details">
+                        <strong>Web Development – VC issued</strong><br />
+                        You completed HTML, CSS and basic JavaScript tasks
+                        to build accessible, responsive web pages.
+                        <br /><br />
+                        <em>Issuer:</em> Kanavoogle Digital Skills School<br />
+                        <em>Credential type:</em> Verifiable Credential (VC)
+                    </div>
+                </div>
+
+                <!-- Database Management -->
+                <div class="award-card completed badge-db" data-award-id="databaseMgmt">
+                    <div>
+                        <div class="award-title">Database Management</div>
+                        <div class="award-status">
+                            Badge status: <span>Completed ✅</span>
+                        </div>
+                        <div class="award-icon">🗄️</div>
+                    </div>
+
+                    <button class="share-btn" type="button">Share</button>
+
+                    <div class="details">
+                        <strong>Database Management – VC issued</strong><br />
+                        You completed the database module and showed you can design
+                        tables, work with keys and run basic SQL queries safely.
+                        <br /><br />
+                        <em>Issuer:</em> Kanavoogle Digital Skills School<br />
+                        <em>Credential type:</em> Verifiable Credential (VC)
+                    </div>
+                </div>
+
+                <!-- Animation -->
+                <div class="award-card completed badge-animation" data-award-id="animation">
+                    <div>
+                        <div class="award-title">Animation</div>
+                        <div class="award-status">
+                            Badge status: <span>Completed ✅</span>
+                        </div>
+                        <div class="award-icon">🎞️</div>
+                    </div>
+
+                    <button class="share-btn" type="button">Share</button>
+
+                    <div class="details">
+                        <strong>Animation – VC issued</strong><br />
+                        You completed the animation module, creating short motion
+                        sequences and understanding keyframes and timing.
+                        <br /><br />
+                        <em>Issuer:</em> Kanavoogle Digital Skills School<br />
+                        <em>Credential type:</em> Verifiable Credential (VC)
+                    </div>
+                </div>
+            </div>
+
+            <div class="hint">Tap any card to show or hide award details.</div>
+        </section>
+    </main>
+
+    <script>
+    // Toggle details on card click
+    document.querySelectorAll(".award-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.classList.contains("share-btn")) return;
+        card.classList.toggle("expanded");
+      });
+    });
+    </script>
+</body>
+</html>

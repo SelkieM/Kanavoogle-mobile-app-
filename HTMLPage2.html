@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Kanavoogle Leaderboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --bg-dark: #071a3a;
+            --bg-dark-alt: #0e2550;
+            --accent: #00c3a5;
+            --accent-soft: rgba(0, 195, 165, 0.18);
+            --gold: #f9a825;
+            --silver: #c0c4d8;
+            --bronze: #c56b3f;
+            --text-light: #f9f9fb;
+            --text-muted: #9fb3ff;
+            --card-bg: #ffffff;
+            --divider: #eef0f5;
+            --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.18);
+            --radius-lg: 18px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 420px;
+            background: #f4f6fb;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Top dark section */
+        .hero {
+            background: linear-gradient(180deg, #071a3a 0%, #0e2d5f 70%, #0c325f 100%);
+            padding: 16px 18px 26px;
+            border-bottom-left-radius: var(--radius-lg);
+            border-bottom-right-radius: var(--radius-lg);
+            color: var(--text-light);
+            position: relative;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .back-btn {
+            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            border-radius: 999px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .hero-title {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+            .hero-title h1 {
+                font-size: 18px;
+                letter-spacing: 1px;
+            }
+
+            .hero-title span {
+                font-size: 11px;
+                text-transform: uppercase;
+                color: var(--text-muted);
+                letter-spacing: 1.5px;
+            }
+
+        /* Top 3 cards */
+        .top3 {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            justify-content: space-between;
+        }
+
+        .top-card {
+            flex: 1;
+            background: rgba(6, 21, 50, 0.9);
+            border-radius: 16px;
+            padding: 10px 6px 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+            .top-card.primary {
+                transform: translateY(-6px);
+                background: radial-gradient(circle at 0% 0%, #fdd835, #f57f17);
+                color: #0f172a;
+            }
+
+                .top-card.primary .badge-label {
+                    color: rgba(15, 23, 42, 0.7);
+                }
+
+        .medal-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin: 0 auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 0;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+            .medal-circle span:first-child {
+                font-size: 16px;
+                font-weight: 700;
+            }
+
+        .top-card.gold .medal-circle {
+            background: radial-gradient(circle at 30% 0%, #ffe082, #ffb300);
+            color: #5d3b00;
+        }
+
+        .top-card.silver .medal-circle {
+            background: radial-gradient(circle at 30% 0%, #eceff1, #b0bec5);
+            color: #263238;
+        }
+
+        .top-card.bronze .medal-circle {
+            background: radial-gradient(circle at 30% 0%, #ffccbc, #bf360c);
+            color: #3e2723;
+        }
+
+        .top-name {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .badge-label {
+            font-size: 11px;
+            opacity: 0.85;
+        }
+
+        .score-pill {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 4px 16px;
+            border-radius: var(--radius-pill);
+            background: var(--accent);
+            color: #0b1725;
+            font-weight: 600;
+            font-size: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Tabs */
+        .tabs {
+            margin: 6px 0 0;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 3px;
+            display: flex;
+            gap: 4px;
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .tab-btn {
+            flex: 1;
+            border-radius: var(--radius-pill);
+            border: none;
+            padding: 6px 0;
+            font-size: 12px;
+            color: var(--text-light);
+            background: transparent;
+            cursor: pointer;
+        }
+
+            .tab-btn.active {
+                background: #fdfdfd;
+                color: #071a3a;
+                font-weight: 600;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            }
+
+        /* List section */
+        .list-wrapper {
+            padding: 14px 14px 18px;
+        }
+
+        .row {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+        }
+
+        .rank {
+            width: 24px;
+            text-align: center;
+            font-weight: 600;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #22c1c3;
+            background: linear-gradient(135deg, #22c1c3 0%, #4caf50 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .name-block {
+            flex: 1;
+        }
+
+            .name-block .name {
+                font-size: 14px;
+                font-weight: 600;
+                color: #111827;
+            }
+
+            .name-block .subtitle {
+                font-size: 11px;
+                color: #9ca3af;
+            }
+
+        .score-block {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .score-medal {
+            font-size: 18px;
+        }
+
+        .score-tag {
+            background: var(--accent-soft);
+            border-radius: var(--radius-pill);
+            padding: 5px 14px;
+            font-size: 13px;
+            color: #047857;
+            font-weight: 600;
+        }
+
+        /* Small-screen tweaks */
+        @media (max-width: 380px) {
+            .hero {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .list-wrapper {
+                padding: 10px 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="hero-top">
+                <button class="back-btn" type="button">&#8592;</button>
+                <div class="hero-title">
+                    <h1>LEADERBOARD</h1>
+                    <span>Last 3 winners</span>
+                </div>
+            </div>
+
+            <div class="top3">
+                <div class="top-card silver top-card-secondary">
+                    <div class="medal-circle silver">
+                        <span>2</span>
+                        <span>PLACE</span>
+                    </div>
+                    <div class="top-name">Student 1</div>
+                    <div class="badge-label">Weekly</div>
+                    <div class="score-pill">100</div>
+                </div>
+
+                <div class="top-card gold primary">
+                    <div class="medal-circle gold">
+                        <span>1</span>
+                        <span>PLACE</span>
+                    </div>
+                    <div class="top-name">Student 2</div>
+                    <div class="badge-label">Weekly</div>
+                    <div class="score-pill">150</div>
+                </div>
+
+                <div class="top-card bronze top-card-secondary">
+                    <div class="medal-circle bronze">
+                        <span>3</span>
+                        <span>PLACE</span>
+                    </div>
+                    <div class="top-name">Student 3</div>
+                    <div class="badge-label">Weekly</div>
+                    <div class="score-pill">80</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-period="weekly">Weekly</button>
+                <button class="tab-btn" data-period="all">All Time</button>
+                <button class="tab-btn" data-period="monthly">Monthly</button>
+            </div>
+        </section>
+
+        <section class="list-wrapper" id="leaderboard-list">
+            <!-- Rows are injected by JS -->
+        </section>
+    </main>
+
+    <script>
+    // Mock data – you’ll later swap this for real backend data.
+    const DATA = {
+  weekly: [
+    { rank: 1, name: "Student 1", initials: "S1", score: 150, medal: "🥇" },
+    { rank: 2, name: "Student 2", initials: "S2", score: 120, medal: "🥈" },
+    { rank: 3, name: "Student 3", initials: "S3", score: 100, medal: "🥉" },
+    { rank: 4, name: "Student 4", initials: "S4", score: 80, medal: "🏅" },
+    { rank: 5, name: "Student 5", initials: "S5", score: 60, medal: "🏅" },
+    { rank: 6, name: "Student 6", initials: "S6", score: 40, medal: "🏅" },
+    { rank: 7, name: "Student 7", initials: "S7", score: 30, medal: "🏅" },
+    { rank: 8, name: "Student 8", initials: "S8", score: 20, medal: "🏅" },
+  ],
+  all: [
+    { rank: 1, name: "Student 1", initials: "S1", score: 900, medal: "👑" },
+    { rank: 2, name: "Student 2", initials: "S2", score: 820, medal: "👑" },
+    { rank: 3, name: "Student 3", initials: "S3", score: 780, medal: "👑" },
+  ],
+  monthly: [
+    { rank: 1, name: "Student 3", initials: "S3", score: 220, medal: "🌟" },
+    { rank: 2, name: "Student 1", initials: "S1", score: 200, medal: "🌟" },
+    { rank: 3, name: "Student 2", initials: "S2", score: 180, medal: "🌟" },
+  ],
+};
+
+
+    const listEl = document.getElementById("leaderboard-list");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+
+    function render(period) {
+      const rows = DATA[period] || [];
+      listEl.innerHTML = "";
+
+      rows.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `
+          <div class="rank">${item.rank}</div>
+          <div class="avatar">${item.initials}</div>
+          <div class="name-block">
+            <div class="name">${item.name}</div>
+            <div class="subtitle">${period.charAt(0).toUpperCase() + period.slice(1)}</div>
+          </div>
+          <div class="score-block">
+            <span class="score-medal">${item.medal}</span>
+            <span class="score-tag">${item.score}</span>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.period);
+      });
+    });
+
+    // Initial state
+    render("weekly");
+    </script>
+</body>
+</html>
